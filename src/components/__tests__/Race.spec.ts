@@ -27,6 +27,7 @@ function mountRace() {
 
   return {
     raceName: page.getByRole('heading', { level: 2 }),
+    raceStartInstant: page.getByCss('p'),
     ponies: page.getByCss('li')
   };
 }
@@ -36,6 +37,9 @@ describe('Race.vue', () => {
     const tester = mountRace();
     // You need a h2 element for the race name
     await expect.element(tester.raceName).toHaveTextContent('Paris');
+
+    // You need a p element for the race start instant
+    await expect.element(tester.raceStartInstant).toMatchTextContent('ago');
 
     // You should have one li elements per pony
     await expect.element(tester.ponies).toHaveLength(5);

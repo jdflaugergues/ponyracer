@@ -1,1 +1,1 @@
-{"pack":"29","id":4,"title":"Race detail","specs":[{"name":"src/components/__tests__/Race.spec.ts","hash":"2478dace96f78605c3c763264db2c7bd67cd7564c12239b1aaf76eb0512039c5"}]}
+{"pack":"29","id":5,"title":"Computed properties","specs":[{"name":"src/utils/__tests__/FromNow.spec.ts","hash":"b14c6c899ec63aa819b16482fb8f424bffbb65b838818cd0a665671a471106f9"},{"name":"src/components/__tests__/Race.spec.ts","hash":"a430b91a727c22ab573ac516a1ab3ea740f87197c7b05d389ed23db691c4badc"}]}
