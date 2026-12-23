@@ -28,7 +28,7 @@ function mountRace() {
   return {
     raceName: page.getByRole('heading', { level: 2 }),
     raceStartInstant: page.getByCss('p'),
-    ponies: page.getByCss('li')
+    ponies: page.getByCss('img')
   };
 }
 
@@ -41,12 +41,7 @@ describe('Race.vue', () => {
     // You need a p element for the race start instant
     await expect.element(tester.raceStartInstant).toMatchTextContent('ago');
 
-    // You should have one li elements per pony
+    // You should have one image element per pony
     await expect.element(tester.ponies).toHaveLength(5);
-    await expect.element(tester.ponies.nth(0)).toHaveTextContent('Gentle Pie');
-    await expect.element(tester.ponies.nth(1)).toHaveTextContent('Big Soda');
-    await expect.element(tester.ponies.nth(2)).toHaveTextContent('Gentle Bottle');
-    await expect.element(tester.ponies.nth(3)).toHaveTextContent('Superb Whiskey');
-    await expect.element(tester.ponies.nth(4)).toHaveTextContent('Fast Rainbow');
   });
 });

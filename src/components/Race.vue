@@ -1,17 +1,18 @@
 <template>
   <h2>{{ raceModel.name }}</h2>
   <p>{{ startInstant }}</p>
-  <ul>
-    <li v-for="pony in raceModel.ponies" :key="pony.id">
-      {{ pony.name }}
-    </li>
-  </ul>
+  <div class="row">
+    <div class="col" v-for="pony in raceModel.ponies" :key="pony.id">
+      <Pony :pony-model="pony" />
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue';
 import RaceModel from '@/models/RaceModel.ts';
 import { fromNow } from '@/utils/FromNow.ts';
+import Pony from './Pony.vue';
 
 interface Props {
   raceModel: RaceModel;
