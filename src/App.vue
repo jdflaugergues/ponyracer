@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 import Navbar from '@/components/Navbar.vue';
-import Races from '@/components/Races.vue';
+import Races from '@/pages/Races.vue';
 </script>
 
 <style></style>

@@ -1,1 +1,1 @@
-{"pack":"29","id":2,"title":"Templates","specs":[{"name":"src/components/__tests__/Navbar.spec.ts","hash":"cae9ea676fd7cd8e9ccbe2fb544e3c822a3e3a454905b11da511d8d917f5756c"},{"name":"src/__tests__/App.spec.ts","hash":"2c9f607ed656565f4bf2ef6693d6b09f8b9a836d7655205a0d124fe76cb5891a"}]}
+{"pack":"29","id":3,"title":"List of races","specs":[{"name":"src/pages/__tests__/Races.spec.ts","hash":"3dcb5995c4d64245b36a18d1daa0d4d1c41bc163540518c5f3c5a534df108b5c"},{"name":"src/__tests__/App.spec.ts","hash":"d95897aa4924fd50919463c3d15a36495073716837997c52f751e140c64d8ef7"}]}

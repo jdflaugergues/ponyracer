@@ -9,7 +9,8 @@ function mountApp() {
   });
   return {
     title: page.getByRole('heading', { level: 1 }),
-    navbar: page.getByRole('navigation')
+    navbar: page.getByRole('navigation'),
+    raceTitles: page.getByRole('heading', { level: 2 })
   };
 }
 
@@ -27,5 +28,10 @@ describe('App.vue', () => {
   test('renders the navbar', async () => {
     // Maybe you forgot to add <Navbar/> in your App.vue component
     await expect.element(tester.navbar).toBeVisible();
+  });
+
+  test('renders the races list', async () => {
+    // Maybe you forgot to add <Races/> in your App.vue component
+    await expect.element(tester.raceTitles).toHaveLength(2);
   });
 });
