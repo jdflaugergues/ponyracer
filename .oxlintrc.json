@@ -1,0 +1,23 @@
+{
+  "plugins": ["eslint", "typescript", "promise", "unicorn", "oxc", "vue", "vitest"],
+  "env": {
+    "browser": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "no-new": "off",
+    "unicorn/require-module-specifiers": "off"
+  },
+  "overrides": [
+    {
+      "files": ["*.spec.ts"],
+      "plugins": ["vitest"],
+      "rules": {
+        "jest/valid-expect": "off"
+      }
+    }
+  ]
+}
