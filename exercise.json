@@ -1,1 +1,1 @@
-{"pack":"29","id":0,"title":"Getting started","specs":[{"name":"src/__tests__/App.spec.ts","hash":"1cdaa89c7fefe9f7d5a6948bb460fdd4eb405fe908c2bc15e7f1b0812f1fb673"}]}
+{"pack":"29","id":2,"title":"Templates","specs":[{"name":"src/components/__tests__/Navbar.spec.ts","hash":"cae9ea676fd7cd8e9ccbe2fb544e3c822a3e3a454905b11da511d8d917f5756c"},{"name":"src/__tests__/App.spec.ts","hash":"2c9f607ed656565f4bf2ef6693d6b09f8b9a836d7655205a0d124fe76cb5891a"}]}

@@ -8,7 +8,8 @@ function mountApp() {
     attachTo: document.body
   });
   return {
-    title: page.getByRole('heading', { level: 1 })
+    title: page.getByRole('heading', { level: 1 }),
+    navbar: page.getByRole('navigation')
   };
 }
 
@@ -21,5 +22,10 @@ describe('App.vue', () => {
 
   test('renders a title', async () => {
     await expect.element(tester.title).toHaveTextContent('Ponyracer');
+  });
+
+  test('renders the navbar', async () => {
+    // Maybe you forgot to add <Navbar/> in your App.vue component
+    await expect.element(tester.navbar).toBeVisible();
   });
 });
