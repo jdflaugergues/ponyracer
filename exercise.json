@@ -1,1 +1,1 @@
-{"pack":"29","id":3,"title":"List of races","specs":[{"name":"src/pages/__tests__/Races.spec.ts","hash":"3dcb5995c4d64245b36a18d1daa0d4d1c41bc163540518c5f3c5a534df108b5c"},{"name":"src/__tests__/App.spec.ts","hash":"d95897aa4924fd50919463c3d15a36495073716837997c52f751e140c64d8ef7"}]}
+{"pack":"29","id":4,"title":"Race detail","specs":[{"name":"src/components/__tests__/Race.spec.ts","hash":"2478dace96f78605c3c763264db2c7bd67cd7564c12239b1aaf76eb0512039c5"}]}
