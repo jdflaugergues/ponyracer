@@ -1,8 +1,5 @@
 <template>
-  <div v-if="error" class="alert alert-danger" role="alert" @click="error = false">
-    An error occurred while loading.
-    <button type="button" class="btn-close" aria-label="Close"></button>
-  </div>
+  <Alert v-if="error" variant="danger" @dismissed="error = false" dismissible> An error occurred while loading. </Alert>
   <div v-for="race in races" :key="race.id">
     <Race :race-model="race" />
   </div>

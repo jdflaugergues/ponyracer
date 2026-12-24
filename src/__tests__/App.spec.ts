@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, MockedObject, test, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import App from '@/App.vue';
+import Alert from '@/components/Alert.vue';
 import { useRaceService } from '@/composables/RaceService';
 import { RaceModel } from '@/models/RaceModel';
 
@@ -14,7 +15,12 @@ vi.mock(import('@/composables/RaceService'), () => ({
 
 function mountApp() {
   mount(App, {
-    attachTo: document.body
+    attachTo: document.body,
+    global: {
+      components: {
+        Alert
+      }
+    }
   });
   return {
     title: page.getByRole('heading', { level: 1 }),
