@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, test, beforeEach } from 'vitest';
 import { page } from 'vitest/browser';
 import Pony from '@/components/Pony.vue';
-import { PonyModel } from '@/models/PonyModel';
+import PonyModel from '@/models/PonyModel';
 
 function mountPony() {
   const ponyModel: PonyModel = {

@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, test } from 'vitest';
 import { page } from 'vitest/browser';
 import Race from '@/components/Race.vue';
-import { RaceModel } from '@/models/RaceModel';
+import RaceModel from '@/models/RaceModel';
 
 function mountRace() {
   const raceModel = {

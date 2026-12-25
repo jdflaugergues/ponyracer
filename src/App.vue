@@ -1,20 +1,20 @@
 <template>
   <Navbar />
   <main class="container" style="margin-top: 70px">
-    <h1>Ponyracer</h1>
-    <Alert v-if="error" variant="danger" @dismissed="error = false" dismissible>An error occurred while loading.</Alert>
-    <Suspense>
-      <Races />
-      <template #fallback>
-        <div role="status">Loading.</div>
-      </template>
-    </Suspense>
+    <RouterView v-slot="{ Component }">
+      <Alert v-if="error" variant="danger" dismissible @dismissed="error = false"> An error occurred while loading. </Alert>
+      <Suspense timeout="0">
+        <component :is="Component" />
+        <template #fallback>
+          <div role="status">Loading.</div>
+        </template>
+      </Suspense>
+    </RouterView>
   </main>
 </template>
 
 <script setup lang="ts">
 import Navbar from '@/components/Navbar.vue';
-import Races from '@/pages/Races.vue';
 import { ref, onErrorCaptured } from 'vue';
 
 const error = ref(false);

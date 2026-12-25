@@ -3,7 +3,7 @@ import { describe, expect, MockedObject, test, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { defineComponent } from 'vue';
 import { useRaceService } from '@/composables/RaceService';
-import { RaceModel } from '@/models/RaceModel';
+import RaceModel from '@/models/RaceModel';
 import Races from '@/pages/Races.vue';
 
 const mockRaceService = {

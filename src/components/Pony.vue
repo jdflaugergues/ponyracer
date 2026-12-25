@@ -14,7 +14,7 @@ interface Props {
 }
 
 const props = defineProps<Props>();
-const emit = defineEmits<{ ponySelected: [ponyModel: PonyModel] }>();
+const emit = defineEmits<{ ponySelected: [] }>();
 
 const ponyImageUrl = computed(() => `/images/pony-${props.ponyModel.color.toLowerCase()}.gif`);
 

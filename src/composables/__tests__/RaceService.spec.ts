@@ -1,7 +1,7 @@
 import axios, { AxiosResponse } from 'axios';
 import { describe, expect, test, vi } from 'vitest';
 import { useRaceService } from '@/composables/RaceService';
-import { RaceModel } from '@/models/RaceModel';
+import RaceModel from '@/models/RaceModel';
 
 describe('useRaceService', () => {
   test('should list races', async () => {
