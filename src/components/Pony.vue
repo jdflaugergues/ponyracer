@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 import PonyModel from '@/models/PonyModel.ts';
-import { computed, defineEmits } from 'vue';
+import { computed } from 'vue';
 
 interface Props {
   ponyModel: PonyModel;

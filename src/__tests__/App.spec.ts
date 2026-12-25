@@ -1,31 +1,55 @@
+/* eslint-disable vue/one-component-per-file */
 import { mount } from '@vue/test-utils';
-import { beforeEach, describe, expect, MockedObject, test, vi } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { page } from 'vitest/browser';
+import { defineComponent } from 'vue';
+import { injectRouterMock, RouterMock } from 'vue-router-mock';
+import { createVitestRouterMock } from './router-mock';
 import App from '@/App.vue';
 import Alert from '@/components/Alert.vue';
-import { useRaceService } from '@/composables/RaceService';
-import { RaceModel } from '@/models/RaceModel';
 
-const mockRaceService = {
-  list: vi.fn<(status: 'PENDING' | 'RUNNING' | 'FINISHED') => Promise<Array<RaceModel>>>().mockName('RaceService.list')
-} as MockedObject<ReturnType<typeof useRaceService>>;
-vi.mock(import('@/composables/RaceService'), () => ({
-  useRaceService: () => mockRaceService
-}));
+const HelloComponent = defineComponent({
+  async setup() {
+    const { promise, resolve } = Promise.withResolvers<undefined>();
+    setTimeout(resolve, 50);
+    await promise;
+    return {};
+  },
+  template: 'Hello'
+});
+const ErrorComponent = defineComponent({
+  async setup() {
+    const { promise, resolve } = Promise.withResolvers<undefined>();
+    setTimeout(resolve, 50);
+    await promise;
+    throw new Error('Oops');
+  },
+  template: 'Error'
+});
+let mockRouter: RouterMock;
 
-function mountApp() {
+function mountApp(stubs = {}) {
+  mockRouter = createVitestRouterMock({
+    routes: [
+      { path: '/', component: HelloComponent },
+      { path: '/error', component: ErrorComponent }
+    ]
+  });
+  injectRouterMock(mockRouter);
   mount(App, {
     attachTo: document.body,
     global: {
       components: {
         Alert
-      }
+      },
+      stubs
     }
   });
   return {
-    title: page.getByRole('heading', { level: 1 }),
     navbar: page.getByRole('navigation'),
-    raceTitles: page.getByRole('heading', { level: 2 })
+    loading: page.getByRole('status'),
+    hello: page.getByText('Hello'),
+    alert: page.getByRole('alert')
   };
 }
 
@@ -33,15 +57,7 @@ describe('App.vue', () => {
   let tester: ReturnType<typeof mountApp>;
 
   beforeEach(() => {
-    mockRaceService.list.mockResolvedValue([
-      { name: 'London', startInstant: '2020-02-18T08:02:00Z' },
-      { name: 'New York', startInstant: '2020-02-18T08:03:00Z' }
-    ] as Array<RaceModel>);
     tester = mountApp();
-  });
-
-  test('renders a title', async () => {
-    await expect.element(tester.title).toHaveTextContent('Ponyracer');
   });
 
   test('renders the navbar', async () => {
@@ -49,8 +65,38 @@ describe('App.vue', () => {
     await expect.element(tester.navbar).toBeVisible();
   });
 
-  test('renders the races list', async () => {
-    // Maybe you forgot to add <Races/> in your App.vue component
-    await expect.element(tester.raceTitles).toHaveLength(2);
+  test('renders the router view inside a Suspense component', async () => {
+    tester = mountApp({
+      RouterView: false
+    });
+    await mockRouter.push('/');
+
+    // Loading state should be displayed
+    await expect.element(tester.loading).toBeVisible();
+
+    // Then the loading state should disappear and the component should be displayed
+    await expect.element(tester.loading).not.toBeInTheDocument();
+    await expect.element(tester.hello).toBeVisible();
+  });
+
+  test('renders an error if router view does not load', async () => {
+    vi.spyOn(console, 'warn').mockReturnValue();
+    tester = mountApp({
+      RouterView: false
+    });
+    await mockRouter.push('/error');
+
+    // Loading state should be displayed
+    await expect.element(tester.loading).toBeVisible();
+
+    // Then the loading state should disappear and the error should be displayed
+    await expect.element(tester.loading).not.toBeInTheDocument();
+    await expect.element(tester.alert).toBeVisible();
+    await expect.element(tester.alert).toMatchTextContent('An error occurred while loading');
+
+    // The alert should be dismissed when the user clicks on it
+    await tester.alert.getByRole('button', { name: 'Close' }).click();
+
+    await expect.element(tester.alert).not.toBeInTheDocument();
   });
 });
